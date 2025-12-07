@@ -25,5 +25,15 @@
     "abort": {
       "already_configured": "Account already configured"
     }
+  },
+  "entity": {
+    "sensor": {
+      "current_month": {
+        "name": "Current Month Usage"
+      },
+      "yearly_total": {
+        "name": "Yearly Total"
+      }
+    }
   }
 }
