@@ -38,7 +38,7 @@ SENSOR_TYPES: tuple[OvergazSensorEntityDescription, ...] = (
         translation_key="current_month",
         native_unit_of_measurement=UnitOfVolume.CUBIC_METERS,
         device_class=SensorDeviceClass.GAS,
-        state_class=SensorStateClass.TOTAL,
+        state_class=SensorStateClass.TOTAL_INCREASING,
         value_fn=lambda data: data.current_month_usage,
         extra_attrs_fn=lambda data: {
             "period_name": data.current_month_name,
