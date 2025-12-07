@@ -1,0 +1,29 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Overgaz Bulgaria",
+        "description": "Enter your my.overgas.bg credentials",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Overgaz",
+        "description": "Your session has expired. Please enter your password again.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid credentials",
+      "cannot_connect": "Cannot connect to Overgaz",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Account already configured"
+    }
+  }
+}
