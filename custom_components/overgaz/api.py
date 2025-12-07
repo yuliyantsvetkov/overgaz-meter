@@ -64,13 +64,17 @@ class OvergazApiClient:
                 # Successful login redirects to portal home
                 # Check if we got redirected to an authenticated page
                 if response.status == 200:
-                    # Check if we have session cookies
                     if "JSESSIONID" in session.cookie_jar.filter_cookies(BASE_URL):
                         _LOGGER.debug("Authentication successful")
                         return True
-
-                _LOGGER.error("Authentication failed: status=%s", response.status)
-                raise OvergazAuthError("Invalid credentials")
+                    _LOGGER.error("Authentication failed: no session cookie")
+                    raise OvergazAuthError("Invalid credentials")
+                elif response.status in (401, 403):
+                    _LOGGER.error("Authentication failed: status=%s", response.status)
+                    raise OvergazAuthError("Invalid credentials")
+                else:
+                    _LOGGER.error("Server error during authentication: status=%s", response.status)
+                    raise OvergazConnectionError(f"Server returned status {response.status}")
 
         except aiohttp.ClientError as err:
             _LOGGER.error("Connection error during authentication: %s", err)
@@ -90,7 +94,11 @@ class OvergazApiClient:
                         f"API returned status {response.status}"
                     )
 
-                data = await response.json()
+                try:
+                    data = await response.json()
+                except (aiohttp.ContentTypeError, ValueError) as err:
+                    _LOGGER.error("Invalid JSON response from API: %s", err)
+                    raise OvergazConnectionError(f"Invalid API response: {err}") from err
                 return self._parse_usage_data(data)
 
         except aiohttp.ClientError as err:
