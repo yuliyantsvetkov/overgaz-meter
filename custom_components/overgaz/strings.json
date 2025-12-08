@@ -33,6 +33,9 @@
       },
       "yearly_total": {
         "name": "Yearly Total"
+      },
+      "total_consumption": {
+        "name": "Total Consumption"
       }
     }
   }

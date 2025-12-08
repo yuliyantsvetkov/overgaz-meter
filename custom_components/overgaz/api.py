@@ -29,6 +29,9 @@ class GasUsageData:
     current_month: int
     yearly_total: float
     months_in_yearly_total: int
+    # Cumulative total across all available history (for Energy Dashboard)
+    cumulative_total: float
+    cumulative_months: int
 
 
 class OvergazApiClient:
@@ -118,6 +121,8 @@ class OvergazApiClient:
                 current_month=0,
                 yearly_total=0.0,
                 months_in_yearly_total=0,
+                cumulative_total=0.0,
+                cumulative_months=0,
             )
 
         # Sort by year and period to get the most recent
@@ -138,6 +143,11 @@ class OvergazApiClient:
                 yearly_total += entry.get("sum", 0.0)
                 months_count += 1
 
+        # Calculate cumulative total across all available history
+        cumulative_total = 0.0
+        for entry in gas_data:
+            cumulative_total += entry.get("sum", 0.0)
+
         return GasUsageData(
             current_month_usage=latest.get("sum", 0.0),
             current_month_name=latest.get("period_name", ""),
@@ -145,6 +155,8 @@ class OvergazApiClient:
             current_month=latest.get("period_no", 0),
             yearly_total=round(yearly_total, 3),
             months_in_yearly_total=months_count,
+            cumulative_total=round(cumulative_total, 3),
+            cumulative_months=len(gas_data),
         )
 
     async def close(self) -> None:

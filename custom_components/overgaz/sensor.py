@@ -58,6 +58,17 @@ SENSOR_TYPES: tuple[OvergazSensorEntityDescription, ...] = (
             "months_included": data.months_in_yearly_total,
         },
     ),
+    OvergazSensorEntityDescription(
+        key="total_consumption",
+        translation_key="total_consumption",
+        native_unit_of_measurement=UnitOfVolume.CUBIC_METERS,
+        device_class=SensorDeviceClass.GAS,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        value_fn=lambda data: data.cumulative_total,
+        extra_attrs_fn=lambda data: {
+            "months_included": data.cumulative_months,
+        },
+    ),
 )
 
 
