@@ -28,8 +28,8 @@
   },
   "entity": {
     "sensor": {
-      "current_month": {
-        "name": "Gas This Month"
+      "last_month": {
+        "name": "Gas Last Month"
       },
       "yearly_total": {
         "name": "Gas This Year"

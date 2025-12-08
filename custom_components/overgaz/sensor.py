@@ -34,11 +34,12 @@ class OvergazSensorEntityDescription(SensorEntityDescription):
 
 SENSOR_TYPES: tuple[OvergazSensorEntityDescription, ...] = (
     OvergazSensorEntityDescription(
-        key="current_month",
-        translation_key="current_month",
+        key="last_month",
+        translation_key="last_month",
         native_unit_of_measurement=UnitOfVolume.CUBIC_METERS,
         device_class=SensorDeviceClass.GAS,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
         value_fn=lambda data: data.current_month_usage,
         extra_attrs_fn=lambda data: {
             "period_name": data.current_month_name,
@@ -52,6 +53,7 @@ SENSOR_TYPES: tuple[OvergazSensorEntityDescription, ...] = (
         native_unit_of_measurement=UnitOfVolume.CUBIC_METERS,
         device_class=SensorDeviceClass.GAS,
         state_class=SensorStateClass.TOTAL,
+        suggested_display_precision=3,
         value_fn=lambda data: data.yearly_total,
         extra_attrs_fn=lambda data: {
             "year": data.current_year,
@@ -64,6 +66,7 @@ SENSOR_TYPES: tuple[OvergazSensorEntityDescription, ...] = (
         native_unit_of_measurement=UnitOfVolume.CUBIC_METERS,
         device_class=SensorDeviceClass.GAS,
         state_class=SensorStateClass.TOTAL_INCREASING,
+        suggested_display_precision=3,
         value_fn=lambda data: data.cumulative_total,
         extra_attrs_fn=lambda data: {
             "months_included": data.cumulative_months,
