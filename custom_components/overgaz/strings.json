@@ -29,13 +29,13 @@
   "entity": {
     "sensor": {
       "current_month": {
-        "name": "Current Month Usage"
+        "name": "Gas This Month"
       },
       "yearly_total": {
-        "name": "Yearly Total"
+        "name": "Gas This Year"
       },
       "total_consumption": {
-        "name": "Total Consumption"
+        "name": "Gas Meter Total"
       }
     }
   }
