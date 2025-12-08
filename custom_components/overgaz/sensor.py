@@ -35,7 +35,7 @@ class OvergazSensorEntityDescription(SensorEntityDescription):
 SENSOR_TYPES: tuple[OvergazSensorEntityDescription, ...] = (
     OvergazSensorEntityDescription(
         key="last_month",
-        translation_key="last_month",
+        name="Gas Last Month",
         native_unit_of_measurement=UnitOfVolume.CUBIC_METERS,
         device_class=SensorDeviceClass.GAS,
         state_class=SensorStateClass.TOTAL_INCREASING,
@@ -49,7 +49,7 @@ SENSOR_TYPES: tuple[OvergazSensorEntityDescription, ...] = (
     ),
     OvergazSensorEntityDescription(
         key="yearly_total",
-        translation_key="yearly_total",
+        name="Gas This Year",
         native_unit_of_measurement=UnitOfVolume.CUBIC_METERS,
         device_class=SensorDeviceClass.GAS,
         state_class=SensorStateClass.TOTAL,
@@ -62,7 +62,7 @@ SENSOR_TYPES: tuple[OvergazSensorEntityDescription, ...] = (
     ),
     OvergazSensorEntityDescription(
         key="total_consumption",
-        translation_key="total_consumption",
+        name="Gas Meter Total",
         native_unit_of_measurement=UnitOfVolume.CUBIC_METERS,
         device_class=SensorDeviceClass.GAS,
         state_class=SensorStateClass.TOTAL_INCREASING,
