@@ -93,7 +93,6 @@ class OvergazSensor(CoordinatorEntity[OvergazCoordinator], SensorEntity):
     """Representation of an Overgaz sensor."""
 
     entity_description: OvergazSensorEntityDescription
-    _attr_has_entity_name = True
 
     def __init__(
         self,
@@ -105,6 +104,8 @@ class OvergazSensor(CoordinatorEntity[OvergazCoordinator], SensorEntity):
         super().__init__(coordinator)
         self.entity_description = description
         self._attr_unique_id = f"{entry.entry_id}_{description.key}"
+        # Use explicit name instead of has_entity_name to avoid device class override
+        self._attr_name = f"Overgaz {description.name}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.entry_id)},
             name="Overgaz Gas Meter",
