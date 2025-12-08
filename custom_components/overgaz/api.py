@@ -148,14 +148,17 @@ class OvergazApiClient:
         for entry in gas_data:
             cumulative_total += entry.get("sum", 0.0)
 
+        # API returns values in x1000 m³, multiply by 1000 to get actual m³
+        multiplier = 1000
+
         return GasUsageData(
-            current_month_usage=latest.get("sum", 0.0),
+            current_month_usage=round(latest.get("sum", 0.0) * multiplier, 3),
             current_month_name=latest.get("period_name", ""),
             current_year=current_year,
             current_month=latest.get("period_no", 0),
-            yearly_total=round(yearly_total, 3),
+            yearly_total=round(yearly_total * multiplier, 3),
             months_in_yearly_total=months_count,
-            cumulative_total=round(cumulative_total, 3),
+            cumulative_total=round(cumulative_total * multiplier, 3),
             cumulative_months=len(gas_data),
         )
 
