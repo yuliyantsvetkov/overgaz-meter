@@ -3,10 +3,10 @@
   "name": "Overgaz Bulgaria",
   "codeowners": [],
   "config_flow": true,
-  "dependencies": [],
+  "dependencies": ["recorder"],
   "documentation": "https://github.com/yuli/overgaz-meter",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/yuli/overgaz-meter/issues",
   "requirements": [],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

@@ -6,8 +6,10 @@ Home Assistant integration for monitoring gas consumption from [Overgaz Bulgaria
 
 ## Features
 
-- **Current Month Usage** - Gas consumption for the current billing period (m³)
-- **Yearly Total** - Cumulative gas consumption for the current year (m³)
+- **Gas Last Month** - Consumption in the latest published month (m³)
+- **Gas This Year** - Consumption in the published months of the latest year (m³)
+- **Gas Meter Total** - Latest meter reading (m³)
+- **Monthly history** - Long-term statistic "Overgaz gas consumption", dated to the month the gas was used
 
 ## Installation
 
@@ -38,13 +40,14 @@ Home Assistant integration for monitoring gas consumption from [Overgaz Bulgaria
 
 | Sensor | Description | Unit |
 |--------|-------------|------|
-| Current Month Usage | Gas used in current billing period | m³ |
-| Yearly Total | Total gas used this year | m³ |
+| Gas Last Month | Gas used in the latest published month | m³ |
+| Gas This Year | Gas used in the published months of the latest year | m³ |
+| Gas Meter Total | Latest meter reading | m³ |
 
 ## Notes
 
 - Data is fetched once every 24 hours (Overgaz only provides monthly statistics)
-- Sensors are compatible with Home Assistant Energy Dashboard
+- For the Energy Dashboard, use the **Overgaz gas consumption** statistic as the gas source, replacing any Overgaz sensor there. The portal publishes a month after it ends, so a sensor would put the gas in the wrong month
 
 ## License
 

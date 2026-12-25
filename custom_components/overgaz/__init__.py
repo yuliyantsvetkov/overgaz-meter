@@ -5,9 +5,8 @@ import logging
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME, Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryNotReady
 
-from .api import OvergazApiClient, OvergazAuthError, OvergazConnectionError
+from .api import OvergazApiClient
 from .const import DOMAIN
 from .coordinator import OvergazCoordinator
 
@@ -25,17 +24,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         password=entry.data[CONF_PASSWORD],
     )
 
-    try:
-        await client.authenticate()
-    except OvergazAuthError as err:
-        await client.close()
-        raise ConfigEntryNotReady("Authentication failed") from err
-    except OvergazConnectionError as err:
-        await client.close()
-        raise ConfigEntryNotReady(f"Connection error: {err}") from err
-
     coordinator = OvergazCoordinator(hass, entry, client)
-    await coordinator.async_config_entry_first_refresh()
+
+    # The first refresh logs in
+    try:
+        await coordinator.async_config_entry_first_refresh()
+    except Exception:
+        await client.close()
+        raise
 
     hass.data[DOMAIN][entry.entry_id] = coordinator
 
