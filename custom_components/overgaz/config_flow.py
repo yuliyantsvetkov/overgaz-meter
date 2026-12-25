@@ -8,7 +8,12 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 
-from .api import OvergazApiClient, OvergazAuthError, OvergazConnectionError
+from .api import (
+    OvergazApiClient,
+    OvergazAuthError,
+    OvergazConnectionError,
+    OvergazLoginError,
+)
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -51,7 +56,7 @@ class OvergazConfigFlow(ConfigFlow, domain=DOMAIN):
                     data=user_input,
                 )
 
-            except OvergazAuthError:
+            except (OvergazAuthError, OvergazLoginError):
                 errors["base"] = "invalid_auth"
             except OvergazConnectionError:
                 errors["base"] = "cannot_connect"
@@ -98,7 +103,7 @@ class OvergazConfigFlow(ConfigFlow, domain=DOMAIN):
                     },
                 )
 
-            except OvergazAuthError:
+            except (OvergazAuthError, OvergazLoginError):
                 errors["base"] = "invalid_auth"
             except OvergazConnectionError:
                 errors["base"] = "cannot_connect"
